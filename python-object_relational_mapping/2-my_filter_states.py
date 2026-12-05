@@ -1,6 +1,5 @@
 #!/usr/bin/python3
-"""Filter states using a name supplied by the user."""
-
+"""List states matching the supplied name using string formatting."""
 import sys
 
 import MySQLdb
@@ -8,25 +7,15 @@ import MySQLdb
 
 if __name__ == "__main__":
     connection = MySQLdb.connect(
-        host="localhost",
-        port=3306,
-        user=sys.argv[1],
-        passwd=sys.argv[2],
-        db=sys.argv[3],
+        host="localhost", port=3306, user=sys.argv[1],
+        passwd=sys.argv[2], db=sys.argv[3], charset="utf8"
     )
-
     cursor = connection.cursor()
-
-    query = (
-        "SELECT id, name FROM states "
-        "WHERE name LIKE BINARY '{}' "
-        "ORDER BY states.id ASC"
-    ).format(sys.argv[4])
-
-    cursor.execute(query)
-
-    for state in cursor.fetchall():
-        print(state)
-
+    cursor.execute(
+        "SELECT id, name FROM states WHERE BINARY name = '{}' "
+        "ORDER BY id ASC".format(sys.argv[4])
+    )
+    for row in cursor.fetchall():
+        print(row)
     cursor.close()
     connection.close()
