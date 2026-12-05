@@ -1,0 +1,42 @@
+Test punctuation, whitespace and exact line endings.
+
+>>> text_indentation = __import__('5-text_indentation').text_indentation
+>>> import io
+>>> from contextlib import redirect_stdout
+>>> def capture(text):
+...     out = io.StringIO()
+...     with redirect_stdout(out):
+...         text_indentation(text)
+...     return out.getvalue()
+>>> capture("  Hello.   World?  Yes: done  ")
+'Hello.\n\nWorld?\n\nYes:\n\ndone'
+>>> capture("One plain line")
+'One plain line'
+>>> capture("")
+''
+>>> capture("   ")
+''
+>>> capture(".?:")
+'.\n\n?\n\n:\n\n'
+>>> capture("  first   \n  second  ")
+'first\nsecond'
+>>> capture("Done.")
+'Done.\n\n'
+>>> capture("A! B")
+'A! B'
+
+>>> text_indentation(None)
+Traceback (most recent call last):
+...
+TypeError: text must be a string
+
+>>> text_indentation(42)
+Traceback (most recent call last):
+...
+TypeError: text must be a string
+
+>>> text_indentation(["a"])
+Traceback (most recent call last):
+...
+TypeError: text must be a string
+

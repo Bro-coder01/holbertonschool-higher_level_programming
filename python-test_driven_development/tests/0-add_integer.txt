@@ -1,0 +1,43 @@
+Test integer addition and truncation.
+
+>>> add_integer = __import__('0-add_integer').add_integer
+>>> add_integer(1, 2)
+3
+>>> add_integer(2)
+100
+>>> add_integer(-3, -4)
+-7
+>>> add_integer(0, 0)
+0
+>>> add_integer(2.9, -1.9)
+1
+>>> add_integer(-2.9, 0.9)
+-2
+>>> add_integer(2**80, 1) == 2**80 + 1
+True
+
+>>> add_integer("1", 2)
+Traceback (most recent call last):
+...
+TypeError: a must be an integer
+
+>>> add_integer(2, None)
+Traceback (most recent call last):
+...
+TypeError: b must be an integer
+
+>>> add_integer(None, None)
+Traceback (most recent call last):
+...
+TypeError: a must be an integer
+
+>>> add_integer(float("inf"))
+Traceback (most recent call last):
+...
+OverflowError: cannot convert float infinity to integer
+
+>>> add_integer(float("nan"))
+Traceback (most recent call last):
+...
+ValueError: cannot convert float NaN to integer
+
