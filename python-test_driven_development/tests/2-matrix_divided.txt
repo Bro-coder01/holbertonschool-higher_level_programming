@@ -48,3 +48,32 @@ Traceback (most recent call last):
 ...
 ZeroDivisionError: division by zero
 
+Missing required arguments must raise TypeError.
+
+>>> matrix_divided([[3, 9]])
+Traceback (most recent call last):
+...
+TypeError: matrix_divided() missing 1 required positional argument: 'div'
+
+>>> matrix_divided()
+Traceback (most recent call last):
+...
+TypeError: matrix_divided() missing 2 required positional arguments: 'matrix' and 'div'
+
+Special floating-point values.
+
+>>> matrix_divided([[3, 9], [12, 15]], float("inf"))
+[[0.0, 0.0], [0.0, 0.0]]
+>>> matrix_divided([[float("inf"), float("-inf"), float("nan")]], 2)
+[[inf, -inf, nan]]
+>>> matrix_divided([[float("inf"), float("nan"), 3]], float("inf"))
+[[nan, nan, 0.0]]
+>>> matrix_divided([[float("inf"), float("nan"), 3]], float("nan"))
+[[nan, nan, nan]]
+>>> matrix_divided([[3, 9], [12, 15]], -3)
+[[-1.0, -3.0], [-4.0, -5.0]]
+>>> matrix_divided([])
+Traceback (most recent call last):
+...
+TypeError: matrix_divided() missing 1 required positional argument: 'div'
+
